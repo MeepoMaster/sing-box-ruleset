@@ -1,7 +1,7 @@
 domain:
+baipiaoemby.us.ci:443
 cn.download.nvidia.com
 fd.naruto.de5.net
-baipiaoemby.us.ci:443
 
 domain_suffix:
 fintechabchina.com
