@@ -1,5 +1,6 @@
 domain:
 baipiaoemby.us.ci
+4348663.xyz
 cn.download.nvidia.com
 fd.naruto.de5.net
 
