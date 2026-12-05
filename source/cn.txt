@@ -1,5 +1,5 @@
 domain:
-baipiaoemby.us.ci:443
+baipiaoemby.us.ci
 cn.download.nvidia.com
 fd.naruto.de5.net
 
