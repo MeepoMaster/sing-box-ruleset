@@ -1,0 +1,27 @@
+{
+  "version": 5,
+  "rules": [
+    {
+      "domain_suffix": [
+        "api.steampowered.com",
+        "bscstorage.net",
+        "clngaa.com",
+        "cm.steampowered.com",
+        "cyngaa.com",
+        "eccdnx.com",
+        "ksyna.com",
+        "pinyuncloud.com",
+        "pphimalayanrt.com",
+        "steamchina.com",
+        "steamcontent.com",
+        "steamcontent.tnkjmec.com",
+        "steampipe-kr.akamaized.net",
+        "steampipe-partner.akamaized.net",
+        "steampipe.akamaized.net",
+        "steampowered.com.8686c.com",
+        "steamserver.net",
+        "wmsjsteam.com"
+      ]
+    }
+  ]
+}
