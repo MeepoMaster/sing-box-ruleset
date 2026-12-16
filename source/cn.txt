@@ -5,8 +5,8 @@ cn.download.nvidia.com
 fd.naruto.de5.net
 
 domain_suffix:
+cm.steampowered.com
 fintechabchina.com
 leyunykt.com
 mpyit.com
-cm.steampowered.com
 steamserver.net
