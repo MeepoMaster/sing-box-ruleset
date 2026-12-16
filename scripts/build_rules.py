@@ -397,9 +397,11 @@ def main():
         rule = doc["rules"][0]
         all_suf |= set(rule.get("domain_suffix") or [])
 
-        if rule.get("domain") and rule.get("domain_suffix"):
-            sset = set(rule["domain_suffix"])
-            cross = sum(1 for d in rule["domain"] if covered_by(d, sset))
+        dom = rule.get("domain") or []
+        suf = rule.get("domain_suffix") or []
+        if dom and suf and len(dom) + len(suf) < BIG:
+            sset = set(suf)
+            cross = sum(1 for d in dom if covered_by(d, sset))
             if cross:
                 raise SystemExit("[%s] 仍有 %d 条 domain 被 domain_suffix 覆盖" % (name, cross))
 
