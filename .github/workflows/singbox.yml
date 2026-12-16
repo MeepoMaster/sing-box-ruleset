@@ -11,6 +11,7 @@ on:
       - 'source/noblock.txt'
       - 'source/process.txt'
       - 'source/cn.txt'
+      - 'source/steam-download.json'
       - 'source/emby.json'
       - 'scripts/build_rules.py'
 
@@ -21,7 +22,7 @@ env:
   SB_BRANCH: reF1nd-testing
   # 留空 = 自动二分探测；填 '5' 之类的数字 = 锁定该版本、不探测
   RULESET_VERSION: ''
-  PRODUCTS: 'emby app adg-awa adg-dns cn'
+  PRODUCTS: 'emby app adg-awa adg-dns cn steam-download'
   WHITELISTED: 'emby adg-awa adg-dns'
   BIG_ARRAY: '20000'
   AWA_URL: https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Singbox.json
