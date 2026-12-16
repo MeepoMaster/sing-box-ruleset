@@ -268,7 +268,7 @@ def clone_rule(sr):
 
 def merge(rule, g, keys=HOST_KEYS):
     for gk, rk in (("domain", "domain"), ("suffix", "domain_suffix"), ("keyword", "domain_keyword")):
-        if gk in keys and g.get(gk):
+        if rk in keys and g.get(gk):
             rule[rk] = list(rule.get(rk) or []) + list(g[gk])
 
 _CACHE = {}
