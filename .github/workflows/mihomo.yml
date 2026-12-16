@@ -10,6 +10,7 @@ on:
       - 'source/block.txt'
       - 'source/noblock.txt'
       - 'source/cn.txt'
+      - 'source/steam-download.json'
       - 'source/emby.json'
       - 'scripts/build_rules.py'
       - 'scripts/build_mrs.py'
@@ -21,9 +22,9 @@ env:
   MH_BRANCH: Alpha
   # 只用于给中间 JSON 盖章，mihomo 侧不参与编译
   EFFECTIVE_VERSION: "${{ vars.RULESET_VERSION || '5' }}"
-  PRODUCTS: 'emby app adg-awa adg-dns cn'
+  PRODUCTS: 'emby app adg-awa adg-dns cn steam-download'
   WHITELISTED: 'emby adg-awa adg-dns'
-  PRODUCTS_DOMAIN: 'emby adg-awa adg-dns cn'
+  PRODUCTS_DOMAIN: 'emby adg-awa adg-dns cn steam-download'
   BIG_ARRAY: '20000'
   IP_URL: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/ChinaMax/ChinaMax_IP.txt
   AWA_URL: https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Singbox.json
