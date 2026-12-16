@@ -387,6 +387,11 @@ def main():
     merge(doc["rules"][0], cn_local)
     out["cn"] = (norm_doc(doc, "cn"), origin)
 
+    p = SRC / "steam-download.json"
+    if not p.is_file():
+        raise SystemExit("缺少 source/steam-download.json")
+    out["steam-download"] = (norm_doc(load(p), "steam-download"), "local")
+
     log("产物组装完成，开始校验/落盘")
     all_suf = set()
     report = {"version": VER, "products": {}, "files": NOTES}
