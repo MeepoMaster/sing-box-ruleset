@@ -13,7 +13,6 @@ on:
       - 'source/cn.txt'
       - 'source/steam-download.json'
       - 'source/emby.json'
-      - 'source/app-legacy.txt'
       - 'scripts/build_rules.py'
       - 'scripts/build_app_list.py'
       - '.github/workflows/singbox.yml'

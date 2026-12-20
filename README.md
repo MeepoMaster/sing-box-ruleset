@@ -27,12 +27,12 @@ MeepoMaster 的 sing-box / Mihomo 远程规则集。
 Mihomo 的 `PRODUCTS_DOMAIN` 不包含 `app`，因此不生成 `app.mrs`。旧版 Mihomo/Clash 配置继续使用根目录 `app.list`：
 
 ```text
-source/app-legacy.txt + source/app.json
+source/app.json
   → scripts/build_app_list.py
   → app.list
 ```
 
-`source/app-legacy.txt` 是需要保留的旧兼容条目；`app.json` 则持续接收上游及 `process.txt` 的新增进程。不要用较短的自定义进程表直接覆盖 `app.list`。
+`app.json` 持续接收上游及 `process.txt` 的新增和删除，`app.list` 只由它自动生成，不再保留额外的历史兼容条目。
 
 ## Steam 分流顺序
 
