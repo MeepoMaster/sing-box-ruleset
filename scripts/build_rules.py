@@ -375,11 +375,19 @@ def main():
     out["adg-dns"] = (norm_doc(doc, "adg-dns"), origin)
 
     docs, origin = pick("app", ["applications.json"])
-    doc = {"rules": [clone_rule(docs[0]["rules"][0])]}
+    # 上游 package_name 与 process_name 分属不同 rule，必须全部保留；
+    # 不能只复制 rules[0]，否则上游进程规则会全部丢失。
+    app_rules = [clone_rule(rule) for rule in (docs[0].get("rules") or [])]
+    if not app_rules:
+        app_rules = [{}]
     if procs:
-        rule = doc["rules"][0]
-        exist = [str(x).strip() for x in (rule.get("process_name") or []) if str(x).strip()]
-        rule["process_name"] = sorted(set(exist) | set(procs))
+        process_rule = next((rule for rule in app_rules if "process_name" in rule), None)
+        if process_rule is None:
+            process_rule = {}
+            app_rules.append(process_rule)
+        exist = [str(x).strip() for x in (process_rule.get("process_name") or []) if str(x).strip()]
+        process_rule["process_name"] = sorted(set(exist) | set(procs))
+    doc = {"rules": app_rules}
     out["app"] = (norm_doc(doc, "app"), origin)
 
     docs, origin = pick("cn", ["cn.json"])

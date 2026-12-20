@@ -13,7 +13,10 @@ on:
       - 'source/cn.txt'
       - 'source/steam-download.json'
       - 'source/emby.json'
+      - 'source/app-legacy.txt'
       - 'scripts/build_rules.py'
+      - 'scripts/build_app_list.py'
+      - '.github/workflows/singbox.yml'
 
 env:
   TZ: Asia/Shanghai
@@ -214,6 +217,11 @@ jobs:
             echo "✅ source/$f.json"
           done
 
+      - name: 生成 Mihomo 兼容版 app.list
+        run: |
+          set -euo pipefail
+          python3 -u scripts/build_app_list.py
+
       - name: 编译为 SRS
         run: |
           set -euo pipefail
@@ -260,7 +268,7 @@ jobs:
           git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           shopt -s nullglob
-          git add -f source/*.txt source/*.json ./*.srs
+          git add -f source/*.txt source/*.json ./*.srs ./app.list
           shopt -u nullglob
 
           if git diff --cached --quiet; then

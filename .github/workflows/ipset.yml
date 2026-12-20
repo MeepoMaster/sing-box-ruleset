@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - '.github/workflows/cn-ip-split.yml'
+      - '.github/workflows/ipset.yml'
 
 env:
   TZ: Asia/Shanghai

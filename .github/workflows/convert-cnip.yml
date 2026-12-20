@@ -7,7 +7,7 @@ on:
   push:
     paths:
       - 'source/convert_cnip.py'
-      - '.github/workflows/chinaip-srs.yml'
+      - '.github/workflows/convert-cnip.yml'
 
 env:
   TZ: Asia/Shanghai

@@ -1,3 +1,6 @@
+# 旧版 Mihomo/Clash 兼容条目，手工维护。
+# scripts/build_app_list.py 会将本文件与 source/app.json 合并生成根目录 app.list。
+
 PROCESS-NAME,Xshell
 PROCESS-NAME,Xshell.exe
 PROCESS-NAME,cs2

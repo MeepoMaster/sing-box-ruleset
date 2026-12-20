@@ -1,3 +1,5 @@
+# 旧版 Mihomo/Clash 兼容条目，手工维护。
+# scripts/build_app_list.py 会将本文件与 source/app.json 合并生成根目录 app.list。
 PROCESS-NAME,Xshell
 PROCESS-NAME,Xshell.exe
 PROCESS-NAME,cs2
@@ -120,3 +122,6 @@ PROCESS-NAME,zerotier-one
 PROCESS-NAME,zerotier-one.exe
 PROCESS-NAME,zerotier-one_x64.exe
 DOMAIN-SUFFIX,qbittorrent.org
+PROCESS-NAME,Tailscale
+PROCESS-NAME,Tailscale.exe
+PROCESS-NAME,qBittorrent

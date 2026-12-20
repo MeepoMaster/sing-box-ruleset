@@ -9,7 +9,7 @@
 IP 映射：
   ChinaMax_IP.txt -> 每行一个裸 CIDR（自动剥离 IP-CIDR,/no-resolve）
 
-产出：$RUNNER_TEMP/mrs/{emby,adg-awa,adg-dns,cn}.txt、cnip.txt、report.json
+产出：$RUNNER_TEMP/mrs/{emby,adg-awa,adg-dns,cn,steam-download}.txt、cnip.txt、report.json
 """
 import json, os, re, time
 from pathlib import Path
@@ -17,7 +17,7 @@ from pathlib import Path
 TMP   = Path(os.environ.get("RUNNER_TEMP", "/tmp"))
 BUILD = TMP / "build"
 OUT   = TMP / "mrs"
-DOMAIN_PRODUCTS = os.environ.get("PRODUCTS_DOMAIN", "emby adg-awa adg-dns cn").split()
+DOMAIN_PRODUCTS = os.environ.get("PRODUCTS_DOMAIN", "emby adg-awa adg-dns cn steam-download").split()
 
 OUT.mkdir(parents=True, exist_ok=True)
 _T0 = time.time()
