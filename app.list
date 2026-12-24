@@ -5,7 +5,9 @@ PROCESS-NAME,BitComet.exe
 PROCESS-NAME,BitComet_x64.exe
 PROCESS-NAME,DownloadSDKServer.exe
 PROCESS-NAME,DownloadService
+PROCESS-NAME,DownloadService.exe
 PROCESS-NAME,Folx
+PROCESS-NAME,Folx.exe
 PROCESS-NAME,NeatDM
 PROCESS-NAME,NeatDM.exe
 PROCESS-NAME,NetTransport
@@ -23,14 +25,18 @@ PROCESS-NAME,Thunder
 PROCESS-NAME,Thunder.exe
 PROCESS-NAME,ThunderVIP.exe
 PROCESS-NAME,Transmission
+PROCESS-NAME,Transmission.exe
 PROCESS-NAME,WebTorrent
+PROCESS-NAME,WebTorrent Helper.exe
 PROCESS-NAME,WebTorrent.exe
+PROCESS-NAME,Weiyun.exe
 PROCESS-NAME,Xshell
 PROCESS-NAME,Xshell.exe
 PROCESS-NAME,aria2
 PROCESS-NAME,aria2.exe
 PROCESS-NAME,aria2c
 PROCESS-NAME,aria2c.exe
+PROCESS-NAME,baidunetdisk.exe
 PROCESS-NAME,cs2
 PROCESS-NAME,cs2.exe
 PROCESS-NAME,dota2
@@ -77,8 +83,6 @@ PROCESS-NAME,ss-local
 PROCESS-NAME,ss-local.exe
 PROCESS-NAME,sslocal
 PROCESS-NAME,sslocal.exe
-PROCESS-NAME,tailscale
-PROCESS-NAME,tailscale.exe
 PROCESS-NAME,tailscaled
 PROCESS-NAME,tailscaled.exe
 PROCESS-NAME,tinyvpn
