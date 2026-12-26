@@ -27,7 +27,6 @@ env:
   WHITELISTED: 'emby adg-awa adg-dns'
   PRODUCTS_DOMAIN: 'emby adg-awa adg-dns cn steam-download'
   BIG_ARRAY: '20000'
-  IP_URL: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/ChinaMax/ChinaMax_IP.txt
   AWA_URL: https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Singbox.json
   ADBLOCK_URL: https://raw.githubusercontent.com/217heidai/adblockfilters/main/rules/adblocksingbox.json
   APPS_URL: https://raw.githubusercontent.com/DustinWin/ruleset_geodata/sing-box-ruleset-compatible/applications.json
@@ -164,18 +163,6 @@ jobs:
           fetch "$APPS_URL"    "$RUNNER_TEMP/up/applications.json"
           fetch "$CN_URL"      "$RUNNER_TEMP/up/cn.json"
 
-      - name: 下载 ChinaMax IP
-        run: |
-          set -euo pipefail
-          curl -fsSL --retry 3 --retry-delay 3 --retry-all-errors --max-time 120 \
-            -o "$RUNNER_TEMP/ChinaMax_IP.txt" "$IP_URL"
-          lines=$(wc -l < "$RUNNER_TEMP/ChinaMax_IP.txt")
-          echo "下载 $lines 行"
-          if [ "$lines" -le 1000 ]; then
-            echo "❌ 行数异常（$lines），上游可能已变更"
-            exit 1
-          fi
-
       - name: 组装规则集 JSON（与 sing-box 完全同源）
         run: |
           set -euo pipefail
@@ -226,19 +213,6 @@ jobs:
             fi
           done
 
-          rc=0
-          timeout 120 "$MH" convert-ruleset ipcidr text "$MRS/cnip.txt" "$MRS/cnip.mrs" || rc=$?
-          if [ "$rc" -eq 0 ] && [ -s "$MRS/cnip.mrs" ]; then
-            size=$(stat -c %s "$MRS/cnip.mrs")
-            echo "✅ cnip.mrs ($size 字节)"
-            echo "| cnip.mrs | ipcidr | $size | ✅ |" >> "$GITHUB_STEP_SUMMARY"
-          else
-            echo "❌ cnip.mrs 生成失败（退出码 $rc）"
-            echo "| cnip.mrs | ipcidr | - | ❌ 退出码 $rc |" >> "$GITHUB_STEP_SUMMARY"
-            rm -f "$MRS/cnip.mrs"
-            failed="$failed cnip"
-          fi
-
           if [ -n "$failed" ]; then
             echo "生成失败：$failed"
             exit 1
@@ -250,7 +224,7 @@ jobs:
           MRS="$RUNNER_TEMP/mrs"
 
           bad=""
-          for f in $PRODUCTS_DOMAIN cnip; do
+          for f in $PRODUCTS_DOMAIN; do
             if [ ! -s "$MRS/$f.mrs" ]; then
               echo "❌ 缺少或空文件：$MRS/$f.mrs"
               bad="$bad $f"
@@ -261,7 +235,7 @@ jobs:
             exit 1
           fi
 
-          for f in $PRODUCTS_DOMAIN cnip; do
+          for f in $PRODUCTS_DOMAIN; do
             mv "$MRS/$f.mrs" "./$f.mrs"
             echo "✅ ./$f.mrs ($(stat -c %s "./$f.mrs") 字节)"
           done
